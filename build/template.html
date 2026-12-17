@@ -1,4 +1,5 @@
 <title>Arrondissements of San Francisco</title>
+<meta name="claude:search" content="An interactive atlas that divides San Francisco into 16 numbered arrondissements in three rings, Paris style. Pan and zoom the city map, switch between neighborhoods, boundary streets, rings and a block-by-block population density layer with centers of population, and compare districts by area and residents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -10,6 +11,7 @@
   --border:#1d2731; --plaque:#5c6777; --plaque-ink:#ffffff; --focus:#16202a;
   --r1:#4b5665; --r2:#7f8b99; --r3:#bcc4cd;
   --fill-op:.42;
+  --d0:#e7e5df; --d1:#fde9d9; --d2:#fbd0ad; --d3:#f7ae7a; --d4:#ef8848; --d5:#d9651f; --d6:#ad4710; --d7:#76300c;
   --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -19,12 +21,14 @@
   --water:#0f1f2b; --land:#1b222a; --park:#22332a; --street:#2f3943; --street-major:#4a5560; --hwy:#7d6f60;
   --border:#e3e9ee; --plaque:#5d6979; --plaque-ink:#ffffff; --focus:#e7ecf0;
   --r1:#d3dae1; --r2:#97a3b0; --r3:#525e6b;
+  --d0:#262c33; --d1:#3b2a20; --d2:#5c3518; --d3:#874312; --d4:#b55614; --d5:#df7326; --d6:#f69c58; --d7:#fdcf9f;
   --fill-op:.55; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e1318; --paper:#151c23; --ink:#e7ecf0; --muted:#9aa6b1; --rule:#2a343e;
   --water:#0f1f2b; --land:#1b222a; --park:#22332a; --street:#2f3943; --street-major:#4a5560; --hwy:#7d6f60;
   --border:#e3e9ee; --plaque:#5d6979; --plaque-ink:#ffffff; --focus:#e7ecf0;
   --r1:#d3dae1; --r2:#97a3b0; --r3:#525e6b;
+  --d0:#262c33; --d1:#3b2a20; --d2:#5c3518; --d3:#874312; --d4:#b55614; --d5:#df7326; --d6:#f69c58; --d7:#fdcf9f;
   --fill-op:.55; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);padding-inline:clamp(16px,3vw,40px);padding-block:0 64px}
@@ -96,6 +100,26 @@ header.top h1 span{color:var(--muted)}
 .rl text{font:700 11px var(--f-display);letter-spacing:.12em;text-transform:uppercase;fill:var(--bg);text-anchor:middle;dominant-baseline:central}
 .rl{pointer-events:none}
 .ggpl{font:italic 500 11px var(--f-body);fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:var(--park);stroke-width:3px;pointer-events:none}
+.dc{stroke:none;pointer-events:none}.dc0{fill:var(--d0)}.dc1{fill:var(--d1)}.dc2{fill:var(--d2)}.dc3{fill:var(--d3)}.dc4{fill:var(--d4)}.dc5{fill:var(--d5)}.dc6{fill:var(--d6)}.dc7{fill:var(--d7)}
+.m-den .st,.m-den .num,.m-den .ggpl{display:none}
+.m-den .bnd{stroke-width:1.7}
+.cl{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.85}
+.cd .pop{fill:var(--ink);stroke:var(--paper);stroke-width:1.6}
+.cd .geo{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.cd text{font:700 11px var(--f-display);letter-spacing:.05em;text-transform:uppercase;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;dominant-baseline:central}
+.denbox{position:absolute;left:12px;bottom:58px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font:400 .76rem/1.35 var(--f-body);color:var(--ink);max-width:290px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.denbox summary{margin:0 0 6px;font:700 .8rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;list-style:none}
+.denbox summary::-webkit-details-marker{display:none}.denbox summary::after{content:' ▾';font-size:.7rem}.denbox details:not([open]) summary{margin:0}.denbox details:not([open]) summary::after{content:' ▸'}
+.m-den .arr{fill:var(--d0)!important;fill-opacity:1}
+.denbox .ramp{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-bottom:2px}.denbox .ramp i{height:11px;border-radius:2px}
+.denbox .rl8{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;font:500 .6rem var(--f-mono);color:var(--muted);margin-bottom:8px;text-align:center}
+.denbox label{display:flex;align-items:center;gap:6px;cursor:pointer;margin:2px 0}
+.denbox .lv{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 6px}
+.denbox .sw{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.denbox .sw.p{background:var(--ink);box-shadow:0 0 0 1.5px var(--paper)}.denbox .sw.g{background:var(--paper);border:2px solid var(--ink)}
+.denbox small{display:block;color:var(--muted);font-size:.68rem;margin-top:4px}
+.denbox[hidden]{display:none}
+@media (max-width:900px){.denbox{bottom:auto;top:10px;left:auto;right:10px;max-width:230px;font-size:.7rem;padding:8px 10px}}
 .ctl{position:absolute;display:flex;gap:6px;flex-wrap:wrap}
 .ctl.tl{left:10px;top:10px;flex-direction:column}
 .btn{font:600 .82rem/1 var(--f-body);background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:8px 11px;cursor:pointer;min-height:34px}
@@ -267,6 +291,7 @@ section.sec h2{font-size:clamp(1.9rem,3.4vw,2.8rem);text-transform:uppercase;lin
       <button class="btn" data-mode="nb" aria-pressed="false">Neighborhoods</button>
       <button class="btn" data-mode="st" aria-pressed="false">Boundary streets</button>
       <button class="btn" data-mode="ring" aria-pressed="false">Rings</button>
+      <button class="btn" data-mode="den" aria-pressed="false">Density</button>
     </div>
   </div>
   <div class="stage">
@@ -279,6 +304,15 @@ section.sec h2{font-size:clamp(1.9rem,3.4vw,2.8rem);text-transform:uppercase;lin
       </div>
       <div class="scale" aria-hidden="true"><span id="scl">1 km</span><i id="sbar"></i></div>
       <div class="hint" id="hint"></div>
+      <div class="denbox" id="denBox" hidden>
+        <details id="denDet" open><summary>Residents per sq mi</summary>
+        <div class="ramp" id="denRamp"></div><div class="rl8" id="denLab"></div>
+        <label><input type="checkbox" id="cPop" checked><span class="sw p"></span>Center of population</label>
+        <label><input type="checkbox" id="cGeo" checked><span class="sw g"></span>Geometric center</label>
+        <div class="lv"><label><input type="checkbox" data-lv="city" checked>City</label><label><input type="checkbox" data-lv="ring" checked>Rings</label><label><input type="checkbox" data-lv="arr" checked>Arrondissements</label></div>
+        <small id="denCity"></small>
+        </details>
+      </div>
     </div>
   <aside class="panel" id="panel" aria-live="polite">
     <!-- Arrondissement -->
@@ -296,6 +330,7 @@ section.sec h2{font-size:clamp(1.9rem,3.4vw,2.8rem);text-transform:uppercase;lin
         <div><b id="pNn"></b><span>neighborhoods</span></div>
       </div>
       <p class="note" id="pNote" hidden></p>
+      <p class="note" id="pDen"></p>
       <div class="blk"><h3>Bounded by</h3><ul class="chips" id="pBd"></ul></div>
       <div class="blk"><h3>Neighborhoods</h3><ul class="chips" id="pNb"></ul></div>
       <div class="blk" id="microBlk"><h3>Also on the map</h3><ul class="chips" id="pMc"></ul></div>
@@ -331,6 +366,7 @@ section.sec h2{font-size:clamp(1.9rem,3.4vw,2.8rem);text-transform:uppercase;lin
         <div><b id="rPop"></b><span>residents</span></div>
         <div><b id="rNa"></b><span>arrondissements</span></div>
       </div>
+      <p class="note" id="rDen"></p>
       <div class="blk"><h3>Arrondissements</h3><ul class="chips" id="rMem"></ul></div>
     </div>
   </aside>
@@ -404,6 +440,10 @@ section.sec h2{font-size:clamp(1.9rem,3.4vw,2.8rem);text-transform:uppercase;lin
       <h3>Land for everyone</h3>
       <p>Every piece of land in the city, from the Presidio to Lake Merced, belongs to an arrondissement. Golden Gate Park, the city’s great common, is part of the 12th, The Richmond, which it borders along its whole length.</p>
     </div>
+    <div>
+      <h3>Density and centers</h3>
+      <p>The Density layer shades all 5,948 census blocks by residents per square mile (2020 Census). It marks two centers for the city, each ring, Rings 1 and 2 together, and every arrondissement: the center of population, where residents balance out, and the geometric center of the land. A dashed line joins each pair, showing which way the people pull.</p>
+    </div>
   </div>
 </section>
 
@@ -441,12 +481,15 @@ const gArr=el('g',{},world);
 D.arr.forEach(a=>{const p=el('path',{d:a.d,class:'arr','data-k':'arr','data-id':a.id,style:`fill:${a.hex}`},gArr);
   el('title',{},p).textContent=`${ordN(a)} · ${a.name}`;});
 if(!D.ggp.inarr)el('path',{d:D.ggp.d,class:'ggp'},world);
+const gDen=el('g',{style:'display:none'},world);
+D.den.classes.forEach(c=>el('path',{d:c.d,class:'dc dc'+c.c},gDen));
 const gSt=el('g',{},world);
 ['local','minor','major','hwy'].forEach(k=>{if(D.streets[k])el('path',{d:D.streets[k],class:'st '+k},gSt)});
 const gNb=el('g',{style:'display:none'},world);
 D.nb.forEach(n=>{const p=el('path',{d:n.d,class:'nbl','data-k':'nb','data-id':nbKey(n)},gNb);el('title',{},p).textContent=n.name});
 if(!D.ggp.inarr)el('path',{d:D.ggp.d,class:'bnd ggpb'},world);
 D.arr.forEach(a=>el('path',{d:a.d,class:'bnd'},world));
+const gCenL=el('g',{style:'display:none'},world);
 const gRing=el('g',{style:'display:none'},world);
 D.rings.forEach(r=>{const p=el('path',{d:r.d,class:'rng','data-k':'ring','data-id':r.id},gRing);el('title',{},p).textContent=`${r.label} · ${r.name}`});
 const selOut=el('path',{class:'selo',d:''},world);
@@ -468,6 +511,26 @@ D.arr.forEach(a=>{const g=el('g',{class:'num','data-k':'arr','data-id':a.id},gNu
   const t=el('text',{y:0.5},g);t.textContent=a.n;el('tspan',{dy:-5},t).textContent=ord(a.n);
   const nm=el('text',{class:'nm',y:27,'text-anchor':'middle'},g);nm.textContent=a.name;nameLabels.push(nm);
   labels.push({g,x:a.lx,y:a.ly,a:0});markers.push({g,x:a.lx,y:a.ly});});
+const gCen=el('g',{style:'display:none'},gLab);
+const CEN={};D.den.centers.forEach(c=>{(CEN[c.id]=CEN[c.id]||{})[c.k]=c});
+const cenEls=[];
+Object.values(CEN).forEach(u=>{const p=u.pop,g=u.geo;
+  const ln=el('path',{d:`M${g.x},${g.y}L${p.x},${p.y}`,class:'cl'},gCenL);cenEls.push({el:ln,l:p.l,k:'line'});
+  ['geo','pop'].forEach(kd=>{const c=u[kd];const r=c.l==='city'?8:c.l==='ring'?6:4.5;
+    const gg=el('g',{class:'cd'},gCen);el('circle',{r,class:kd},gg);
+    el('title',{},gg).textContent=(kd==='pop'?'Center of population · ':'Geometric center · ')+c.t;
+    if(kd==='pop'&&c.l!=='arr'){const t=el('text',{x:r+5,y:0},gg);t.textContent=c.l==='city'?'City':c.t}
+    labels.push({g:gg,x:c.x,y:c.y,a:0});cenEls.push({el:gg,l:c.l,k:kd})})});
+const denShow={pop:true,geo:true,city:true,ring:true,arr:true};
+function denApply(){cenEls.forEach(o=>{const vis=denShow[o.l]&&(o.k==='line'?(denShow.pop&&denShow.geo):denShow[o.k]);o.el.style.display=vis?'':'none'})}
+const dfmt=m=>m<1000?`${Math.round(m/10)*10} m (${(m/1609.34).toFixed(2)} mi)`:`${(m/1000).toFixed(1)} km (${(m/1609.34).toFixed(1)} mi)`;
+const denLine=id=>{const s=D.den.stats[id];if(!s)return'';return `${fmt(s.dens)} residents per sq mi (${fmt(s.dens/2.58999)} per km²). Its center of population lies ${dfmt(s.off)} ${s.dir} of its geometric center.`};
+{const br=D.den.br;$('denRamp').innerHTML=[0,1,2,3,4,5,6,7].map(i=>`<i style="background:var(--d${i})"></i>`).join('');
+ $('denLab').innerHTML=['none','<5k','5k','10k','20k','40k','80k','160k+'].map(t=>`<span>${t}</span>`).join('');
+ $('denCity').textContent='San Francisco: '+denLine('city')+' 2020 Census, block by block.';
+ if(matchMedia('(max-width:900px)').matches)$('denDet').open=false;
+ $('cPop').onchange=e=>{denShow.pop=e.target.checked;denApply()};$('cGeo').onchange=e=>{denShow.geo=e.target.checked;denApply()};
+ document.querySelectorAll('.denbox [data-lv]').forEach(cb=>cb.onchange=()=>{denShow[cb.dataset.lv]=cb.checked;denApply()});}
 const gRingL=el('g',{style:'display:none'},gLab);
 D.rings.forEach(r=>{const g=el('g',{class:'rl'},gRingL);const w=r.label.length*7.6+18;
   el('rect',{x:-w/2,y:-48,width:w,height:20,rx:3},g);el('text',{y:-38},g).textContent=r.label;labels.push({g,x:r.lx,y:r.ly,a:0})});
@@ -546,13 +609,15 @@ let ht;function hint(s){const h=$('hint');h.textContent=s;h.classList.add('on');
 const modeBtns=[...document.querySelectorAll('.modes .btn')];
 function setMode(m,quiet){mode=m;
   modeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
-  svg.classList.toggle('m-nb',m==='nb');svg.classList.toggle('m-ring',m==='ring');
+  svg.classList.toggle('m-nb',m==='nb');svg.classList.toggle('m-ring',m==='ring');svg.classList.toggle('m-den',m==='den');
+  gDen.style.display=gCen.style.display=gCenL.style.display=m==='den'?'':'none';$('denBox').hidden=m!=='den';if(m==='den')denApply();
   gNb.style.display=m==='nb'?'':'none';gRing.style.display=m==='ring'?'':'none';gRingL.style.display=m==='ring'?'':'none';
   apply();
   if(m==='ring')selectRing(cur.arr?byId[cur.arr].ring:'r1',false);
   else if(cur.view!=='arr')selectArr(cur.arr,false);
   if(!quiet){if(m==='nb')hint(k<2.2?'Tap a neighborhood · zoom in to read names':'Tap a neighborhood');
-    else if(m==='st'&&k<1.6)hint('Zoom in to read street names')}
+    else if(m==='st'&&k<1.6)hint('Zoom in to read street names');
+    else if(m==='den')hint('Blocks shaded by residents per square mile')}
   try{localStorage.setItem('sfarr-mode',m)}catch(e){}
 }
 modeBtns.forEach(b=>b.onclick=()=>setMode(mode===b.dataset.mode?'none':b.dataset.mode));
@@ -581,7 +646,7 @@ function selectArr(id,zoom){const a=byId[id];if(!a)return;cur.view='arr';cur.arr
   const nt=$('pNote');nt.hidden=!a.netmi2;
   if(a.netmi2)nt.textContent=`* Excludes ${a.openmi2.toFixed(2)} sq mi (${a.openkm2} km²) of public land that belongs to the whole city: Lake Merced, Fort Funston, the golf courses and the Zoo. Total area ${a.mi2.toFixed(2)} sq mi (${a.km2.toFixed(1)} km²).`;
   $('pSw').style.background=a.hex;$('pCn').textContent=a.cn+'.';$('pCr').textContent=a.why;
-  $('pNn').textContent=a.nb.length;$('pPop').textContent=fmt(a.pop);
+  $('pNn').textContent=a.nb.length;$('pPop').textContent=fmt(a.pop);$('pDen').textContent=denLine(id);
   $('pBd').replaceChildren(...a.bounds.map(b=>chip(b,natural.has(b)?'nat':'street')));
   $('pNb').replaceChildren(...a.nb.map(n=>bchip(n,()=>{if(mode!=='nb')setMode('nb',true);selectNb(n+'|'+a.id,true)})));
   $('pMc').replaceChildren(...(a.micro||[]).map(n=>chip(n,'micro')));$('microBlk').hidden=!(a.micro&&a.micro.length);
@@ -610,7 +675,7 @@ const RB={r1:'Downtown, Northport, NoMa and SoMa: the dense core where the city 
 function selectRing(id,zoom){const r=ringById[id];if(!r)return;cur.view='ring';show('vRing');
   setSel(r.d);
   $('rNo').textContent=r.label.replace('Ring ','');$('rNm').textContent=r.name.replace(/^The /,'').replace(/ ring$/,'');$('rBl').textContent=RB[id];
-  $('rMi').textContent=r.sqmi.toFixed(2);$('rKm').textContent=r.km2.toFixed(1);$('rPop').textContent=fmt(r.pop);$('rNa').textContent=r.members.length;
+  $('rMi').textContent=r.sqmi.toFixed(2);$('rKm').textContent=r.km2.toFixed(1);$('rPop').textContent=fmt(r.pop);$('rNa').textContent=r.members.length;$('rDen').textContent=denLine(id);
   $('rMem').replaceChildren(...r.members.map(i=>byId[i]).map(b=>bchip(`${ordN(b)} · ${b.name}`,()=>selectArr(b.id,true))));
   if(zoom)focusOn(r.d);
 }
@@ -721,7 +786,7 @@ const goMap=()=>$('map').scrollIntoView({behavior:'smooth',block:'start'});
 
 // ---- start
 let start='core',m0='st';
-try{const s=localStorage.getItem('sfarr-sel3');if(s&&byId[s])start=s;const mm=localStorage.getItem('sfarr-mode');if(mm&&['nb','st','ring','none'].includes(mm))m0=mm}catch(e){}
+try{const s=localStorage.getItem('sfarr-sel3');if(s&&byId[s])start=s;const mm=localStorage.getItem('sfarr-mode');if(mm&&['nb','st','ring','den','none'].includes(mm))m0=mm}catch(e){}
 cur.arr=start;selectArr(start,false);setMode(m0,true);home();
 })();
 </script>
