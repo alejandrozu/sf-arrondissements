@@ -2,7 +2,7 @@
 
 San Francisco has more than a hundred neighborhoods, many only a few blocks wide. This project adds one layer above them: **16 numbered arrondissements**, inspired by those of Paris, bounded by the big avenues everyone already knows and organized around Downtown into three rings that fan out from the center.
 
-**Open `index.html`** for the interactive map. It is a single self-contained page: pan and zoom the city, switch between neighborhoods, boundary streets and rings, search any neighborhood, and compare the arrondissements by area and population.
+**Open `index.html`** for the interactive map. It is a single self-contained page: pan and zoom the city, switch between neighborhoods, boundary streets, rings and population density (block by block, with the center of population and the geometric center of the city, each ring and each arrondissement), search any neighborhood, and compare the arrondissements by area and population.
 
 | Ring | Arrondissements |
 |---|---|
@@ -28,6 +28,7 @@ build/                everything used to make it
   gaz_apply.py        merges neighborhoods, rings and populations into mapdata.json
   v3.py               revision: Golden Gate Park joins the 11th; Sunset and Parkside merge; the 9th gains Golden Gate Heights, Forest Hill and West Portal, bounded on the west by 17th Ave (north of Rivera) and 15th Ave (south of Rivera), and on the north by Lawton St and 7th Ave; everything east of 7th Ave is the new neighborhood Parnassus Piedmont (reads arr_v5.json)
   v4.py               revision: a new 1st, Downtown (Financial District with Union Square east of Kearny, Embarcadero, New Montgomery east of 3rd St, East Cut, Rincon Hill), bounded on the south by I-80; Jackson Square and Golden Gateway join Northport; renumbering to 16 with The Hills as the 10th (reads arr_v6.json)
+  density.py          population density by 2020 census block, centers of population and geometric centers -> mapdata.json (reads blocks2020.geojson)
   stickers.py         estimate of border-crossing stickers per arrondissement    -> sticker_points.json
   template.html       page template (HTML, CSS, JS)
   assemble.py         template.html + mapdata.json -> ../index.html
@@ -40,6 +41,7 @@ To rebuild the page after editing the template or the data:
 cd build
 pip install shapely pyproj networkx
 python gaz_apply.py     # only if neighborhoods changed
+python density.py       # only if borders changed
 python assemble.py
 ```
 
